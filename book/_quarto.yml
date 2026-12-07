@@ -14,6 +14,7 @@ book:
         - name: City University of New York
           department: School of Professional Studies
           url: https://sps.cuny.edu/academics/graduate/master-science-data-science-ms
+    # Should add contributions/acknowledgments sections
     # - name: Bruce Dudek
     #   corresponding: false
     #   email: bruce.dudek@albany.edu
@@ -34,6 +35,7 @@ book:
     - multiple_regression.qmd
     - r_squared.qmd
     - logistic_regression.qmd
+    - lda.qmd
     - loess.qmd
     - references.qmd
   appendices:

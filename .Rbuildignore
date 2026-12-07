@@ -25,3 +25,4 @@ working/
 ^\.positai$
 ^\.claude$
 private/
+^\.posit/assistant$

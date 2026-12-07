@@ -23,8 +23,8 @@ For lists and data frames multiple density plots will be plotted.}
 \item{quantile}{the proportion to shade around the mean. Set to 0 to not
 shade any of the distribution.}
 
-\item{cv}{critical values which define the bounds of the shaded area. If specified the \code{quantile}
-parameter is ignored.}
+\item{cv}{critical values which define the bounds of the shaded area.
+If specified the \code{quantile} parameter is ignored.}
 
 \item{color}{the color of the distribution. If plotting more than one
 distribution (i.e. \code{x} is a list or data.frame) then the length of
@@ -70,4 +70,8 @@ ggplot2::ggplot() + geom_dist(list(normal = x1, binomial = x2), adjust = 2)
 # Plot more than one distribution using a data frame
 data(mtcars)
 ggplot2::ggplot() + geom_dist(mtcars[,c('mpg', 'wt')], quantile = 0.5)
+
+# Uniform distributions
+x_unif <- runif(1000, min = 0, max = 10)
+ggplot2::ggplot() + geom_dist(x_unif)
 }

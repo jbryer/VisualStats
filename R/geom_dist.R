@@ -11,8 +11,8 @@
 #'        For lists and data frames multiple density plots will be plotted.
 #' @param quantile the proportion to shade around the mean. Set to 0 to not
 #'        shade any of the distribution.
-#' @param cv critical values which define the bounds of the shaded area. If specified the `quantile`
-#'        parameter is ignored.
+#' @param cv critical values which define the bounds of the shaded area.
+#'        If specified the `quantile` parameter is ignored.
 #' @param color the color of the distribution. If plotting more than one
 #'        distribution (i.e. `x` is a list or data.frame) then the length of
 #'        color should be equal to the length or number of columns in x.
@@ -45,6 +45,10 @@
 #' # Plot more than one distribution using a data frame
 #' data(mtcars)
 #' ggplot2::ggplot() + geom_dist(mtcars[,c('mpg', 'wt')], quantile = 0.5)
+#'
+#' # Uniform distributions
+#' x_unif <- runif(1000, min = 0, max = 10)
+#' ggplot2::ggplot() + geom_dist(x_unif)
 geom_dist <- function(
 		x,
 		quantile = 0.95,
@@ -62,6 +66,8 @@ geom_dist <- function(
 			stop('Vector must be numeric.')
 		}
 		d <- density(x, ...)
+		d <- data.frame(x = d$x, y = d$y)
+		d <- d[d$x >= min(x) & d$x <= max(x),]
 		dd <- approxfun(d$x, d$y)
 		shaded <- d$x >= cv[1] & d$x <= cv[2]
 		df <- rbind(
@@ -143,7 +149,12 @@ geom_dist <- function(
 								  xmax = mean(x[[1]]),
 								  ymin = 0,
 								  ymax = 0),
-				mapping = aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, color = group, fill = group),
+				mapping = aes(xmin = xmin,
+							  xmax = xmax,
+							  ymin = ymin,
+							  ymax = ymax,
+							  color = group,
+							  fill = group),
 				linewidth = 0)
 			geoms[[length(geoms) + 1]] <- scale_colour_manual(name = legend_title, values = color)
 			geoms[[length(geoms) + 1]] <- scale_fill_manual(name = legend_title, values = color)
